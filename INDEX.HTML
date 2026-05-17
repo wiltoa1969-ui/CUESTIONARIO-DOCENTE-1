@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Teorías del Aprendizaje</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu-body">
+    <header class="menu-header">
+        <h1>Plataforma de Desarrollo Docente</h1>
+        <p>Evaluación Diagnóstica y Formativa en Teorías del Aprendizaje (Secundaria)</p>
+    </header>
+
+    <main class="menu-container">
+        <h2 class="menu-subtitle">Selecciona la teoría pedagógica para iniciar tu evaluación:</h2>
+        
+        <div class="menu-grid">
+            <!-- Tarjeta John Dewey -->
+            <div class="menu-card c-dewey" onclick="iniciarEvaluacion('dewey')">
+                <div class="card-icon">👥</div>
+                <h3>John Dewey</h3>
+                <p><strong>Enfoque:</strong> Escuela Activa, Experiencia y Democracia.</p>
+                <span class="badge">40 Reactivos</span>
+            </div>
+
+            <!-- Tarjeta Conductismo -->
+            <div class="menu-card c-conduct" onclick="iniciarEvaluacion('conductismo')">
+                <div class="card-icon">⚡</div>
+                <h3>Conductismo</h3>
+                <p><strong>Enfoque:</strong> Condicionamiento, Refuerzos y Objetivos Operativos.</p>
+                <span class="badge">40 Reactivos</span>
+            </div>
+
+            <!-- Tarjeta Cognitivismo -->
+            <div class="menu-card c-cogni" onclick="iniciarEvaluacion('cognitivismo')">
+                <div class="card-icon">🧠</div>
+                <h3>Cognitivismo</h3>
+                <p><strong>Enfoque:</strong> Procesamiento de Información y Esquemas Mentales.</p>
+                <span class="badge">40 Reactivos</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Herramienta Avanzada de Profesionalización Docente &copy; 2026</p>
+    </footer>
+
+    <script>
+        function iniciarEvaluacion(teoria) {
+            localStorage.setItem('teoriaSeleccionada', teoria);
+            window.location.href = 'evaluacion.html';
+        }
+    </script>
+</body>
+</html>

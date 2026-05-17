@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación en Curso</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="eval-header no-print">
+        <h2 id="eval-title">Evaluación Docente</h2>
+        <button id="btn-back" onclick="window.location.href='index.html'">◀ Volver al Menú</button>
+    </header>
+    <div id="progress-container" class="no-print">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main class="quiz-main">
+        <!-- Tarjeta de Preguntas -->
+        <article id="quiz-box" class="question-card no-print">
+            <span id="category-tag" class="category-tag">Procesando...</span>
+            <p id="question-text" class="question-text">Cargando reactivo...</p>
+            <form id="options-form" class="options-container"></form>
+            <div id="feedback"></div>
+            <button id="next-btn" disabled>Confirmar Respuesta</button>
+        </article>
+
+        <!-- Contenedor de Resultados -->
+        <section id="results-box" class="hidden">
+            <div class="results-card no-print">
+                <h2>Evaluación Finalizada</h2>
+                <div class="score-big" id="score-display">0 / 40</div>
+                <p id="pedagogical-profile" style="font-size: 1.1rem; font-weight: 500; color: #475569;"></p>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="window.print()">🖨️ Imprimir Reporte Técnico</button>
+                    <button class="btn-secondary" onclick="window.location.href='index.html'">Volver al Menú</button>
+                </div>
+            </div>
+
+            <!-- Reporte de Impresión -->
+            <div id="print-report" class="only-print" style="margin-top: 2rem;">
+                <h1 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Reporte de Desempeño Pedagógico</h1>
+                <p id="print-meta" style="color: #475569; margin-bottom: 2rem;"></p>
+                <hr>
+                <div id="report-details"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Inyección dinámica de datos y motor lógico -->
+    <script id="data-script"></script>
+    <script src="main.js"></script>
+</body>
+</html>

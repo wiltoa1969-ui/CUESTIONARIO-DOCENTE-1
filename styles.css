@@ -1,0 +1,83 @@
+:root {
+    --primary: #1e293b;
+    --dewey: #0284c7;
+    --conductismo: #b45309;
+    --cognitivismo: #4f46e5;
+    --success: #16a34a;
+    --error: #dc2626;
+    --bg: #f8fafc;
+    --text: #334155;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+/* Estilos del Menú */
+.menu-body { display: flex; flex-direction: column; min-height: 100vh; }
+.menu-header { background: linear-gradient(135deg, #0f172a, #1e293b); color: white; text-align: center; padding: 3rem 1rem; }
+.menu-header h1 { margin: 0; font-size: 2.2rem; }
+.menu-subtitle { text-align: center; font-size: 1.2rem; color: #64748b; margin: 2rem 0 1rem; }
+.menu-container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 3rem; width: 100%; box-sizing: border-box; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+
+.menu-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 6px solid;
+    position: relative;
+}
+.menu-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.c-dewey { border-top-color: var(--dewey); }
+.c-conduct { border-top-color: var(--conductismo); }
+.c-cogni { border-top-color: var(--cognitivismo); }
+.card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.menu-card h3 { margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0f172a; }
+.menu-card p { font-size: 0.95rem; color: #475569; margin-bottom: 1.5rem; }
+.badge { background: #f1f5f9; color: #475569; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: bold; }
+
+/* Estilos de la Evaluación */
+.eval-header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.eval-header h2 { margin: 0; font-size: 1.2rem; }
+#btn-back { background: transparent; border: 1px solid white; color: white; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; }
+#progress-container { width: 100%; background: #334155; height: 6px; }
+#progress-bar { width: 0%; height: 100%; background: #38bdf8; transition: width 0.3s ease; }
+
+.quiz-main { max-width: 750px; margin: 2rem auto; padding: 0 1rem; }
+.question-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.category-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: bold; padding: 0.25rem 0.75rem; border-radius: 9999px; margin-bottom: 1rem; }
+.question-text { font-size: 1.2rem; color: #0f172a; margin-top: 0; margin-bottom: 1.5rem; }
+
+.options-container { display: flex; flex-direction: column; gap: 0.75rem; }
+.option-label { display: block; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.option-label:hover { background-color: #f8fafc; border-color: #cbd5e1; }
+input[type="radio"]:checked + .option-label { border-color: #3b82f6; background-color: #eff6ff; font-weight: 600; }
+
+#feedback { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; display: none; font-size: 0.95rem; line-height: 1.4; }
+#next-btn { width: 100%; background: #0f172a; color: white; border: none; padding: 1rem; font-size: 1rem; font-weight: bold; border-radius: 12px; margin-top: 1.5rem; cursor: pointer; transition: background 0.2s; }
+#next-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+/* Resultados e Impresión */
+.results-card { background: white; border-radius: 16px; padding: 3rem 2rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.score-big { font-size: 4rem; font-weight: 800; color: #0f172a; margin: 1rem 0; }
+.btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+.btn-primary { flex: 1; background: #2563eb; color: white; border: none; padding: 1rem; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.btn-secondary { background: #64748b; color: white; border: none; padding: 1rem 1.5rem; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+footer { text-align: center; padding: 2rem; margin-top: auto; font-size: 0.85rem; color: #94a3b8; }
+.hidden { display: none !important; }
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; color: black; }
+    .report-item { page-break-inside: avoid; border-bottom: 1px solid #cbd5e1; padding: 1rem 0; }
+}
